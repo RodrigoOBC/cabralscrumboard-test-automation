@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
 import { randomUUID } from 'crypto';
+import { settings } from '../../../config/settings';
 import { BoardsClient } from '../Clients/board';
 import { BoardAssertions } from '../Assertions/board';
 import { BoardBuilder } from '../Builders/board';
@@ -38,7 +39,7 @@ test.describe('Boards API', () => {
   });
 
   test.describe('GET /boards/:boardId', () => {
-    const seededBoardId = '2527589f-90a4-48b3-bffb-04a396cdbd26';
+    const seededBoardId = settings.demoBoardId ?? '2527589f-90a4-48b3-bffb-04a396cdbd26';
     const backendTagId = '31ec9a7e-24d2-4ab4-af19-df52d18865fc';
     const frontendTagId = '6d41247f-5bc5-4f96-9b6d-708bdde18211';
     const productTagId = '4c7221cf-11db-4caa-b483-1cc5df566515';
